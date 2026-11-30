@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return (
+        (isSignedIn() && (
+          request.auth.token.email in ['rasiarun2010@gmail.com', 'sakthisakku@gmail.com', 'darshanrupag@gmail.com'] ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        ))
+      );
+    }
+
+    // Administrators
+    match /admins/{adminId} {
+      allow read, write: if true;
+    }
+
+    // System Settings & Agency Profile
+    match /system_settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Work Locations & Geofence Boundaries
+    match /work_locations/{locationId} {
+      allow read, write: if true;
+    }
+
+    // Agency Work Shifts
+    match /work_shifts/{shiftId} {
+      allow read, write: if true;
+    }
+
+    // Employee Profiles and Biodata
+    match /employees/{employeeId} {
+      allow read, write: if true;
+    }
+
+    // Attendance Records (GPS Punches)
+    match /attendance/{recordId} {
+      allow read, write: if true;
+    }
+
+    match /attendance_records/{recordId} {
+      allow read, write: if true;
+    }
+
+    // Salary Disbursements & PDF Payment Receipts
+    match /salary_disbursements/{disbursementId} {
+      allow read, write: if true;
+    }
+
+    // Official Government & Festival Holidays
+    match /government_holidays/{holidayId} {
+      allow read, write: if true;
+    }
+
+    // Leave Applications
+    match /leave_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Punch Correction Requests
+    match /correction_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Audit Trail
+    match /audit_logs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}

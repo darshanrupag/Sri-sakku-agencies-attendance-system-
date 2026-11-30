@@ -1,0 +1,8 @@
+{
+  "name": "Sri Sakku Agencies Attendance System",
+  "description": "Mobile-friendly GPS attendance management system for Sri Sakku Agencies (Sakthi Masala agency, Trichy) with geofencing, employee biodata, and real-time reports.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

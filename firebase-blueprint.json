@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrators who have full control over employees, locations, and reports.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address" },
+        "name": { "type": "string", "description": "Admin full name" },
+        "role": { "type": "string", "description": "Role, e.g., admin or super_admin" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["email", "role"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee biodata and work details for Sri Sakku Agencies.",
+      "type": "object",
+      "properties": {
+        "employeeCode": { "type": "string", "description": "Unique employee ID code (e.g., SSA-001)" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "Employee login email address" },
+        "userId": { "type": "string", "description": "Firebase Auth UID once registered" },
+        "phone": { "type": "string", "description": "Primary mobile number" },
+        "emergencyContact": { "type": "string", "description": "Emergency contact name and phone" },
+        "address": { "type": "string", "description": "Residential address in Trichy or nearby" },
+        "bloodGroup": { "type": "string", "description": "Blood group (e.g. O+, A+, B+)" },
+        "designation": { "type": "string", "description": "Job designation (e.g., Sales Executive, Delivery Driver, Godown In-charge, Billing Clerk)" },
+        "department": { "type": "string", "description": "Department (Sales, Logistics, Warehouse, Accounts)" },
+        "assignedLocationId": { "type": "string", "description": "Assigned work location ID for GPS geofencing" },
+        "dateOfJoining": { "type": "string", "description": "Date of joining YYYY-MM-DD" },
+        "dateOfBirth": { "type": "string", "description": "Date of birth YYYY-MM-DD" },
+        "status": { "type": "string", "description": "Employment status: active, on_leave, inactive" },
+        "photoUrl": { "type": "string", "description": "Employee profile photo URL or base64 avatar" },
+        "createdAt": { "type": "string", "description": "Record creation time" },
+        "updatedAt": { "type": "string", "description": "Last updated time" }
+      },
+      "required": ["employeeCode", "name", "email", "phone", "designation", "status"]
+    },
+    "WorkLocation": {
+      "title": "WorkLocation",
+      "description": "Geofenced work locations for Sri Sakku Agencies (e.g., Main Godown, Distribution Hubs).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Location name" },
+        "address": { "type": "string", "description": "Physical address" },
+        "latitude": { "type": "number", "description": "Geographical latitude" },
+        "longitude": { "type": "number", "description": "Geographical longitude" },
+        "radiusMeters": { "type": "number", "description": "Permitted GPS radius in meters (e.g., 100)" },
+        "isActive": { "type": "boolean", "description": "Whether the location is currently active" },
+        "createdAt": { "type": "string", "description": "Record creation time" }
+      },
+      "required": ["name", "latitude", "longitude", "radiusMeters", "isActive"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily GPS punch-in and punch-out attendance record.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "Date string YYYY-MM-DD" },
+        "employeeId": { "type": "string", "description": "Employee document ID" },
+        "employeeCode": { "type": "string", "description": "Employee code (e.g. SSA-001)" },
+        "employeeName": { "type": "string", "description": "Employee full name" },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the employee" },
+        "workLocationId": { "type": "string", "description": "Work location where punched" },
+        "workLocationName": { "type": "string", "description": "Name of work location" },
+        "punchInTime": { "type": "string", "description": "ISO timestamp or server timestamp" },
+        "punchInLat": { "type": "number", "description": "GPS Latitude at Punch In" },
+        "punchInLng": { "type": "number", "description": "GPS Longitude at Punch In" },
+        "punchInAccuracy": { "type": "number", "description": "GPS Accuracy in meters" },
+        "punchInDistanceMeters": { "type": "number", "description": "Distance from geofence center in meters" },
+        "punchOutTime": { "type": "string", "description": "ISO timestamp or server timestamp" },
+        "punchOutLat": { "type": "number", "description": "GPS Latitude at Punch Out" },
+        "punchOutLng": { "type": "number", "description": "GPS Longitude at Punch Out" },
+        "punchOutAccuracy": { "type": "number", "description": "GPS Accuracy at punch out" },
+        "punchOutDistanceMeters": { "type": "number", "description": "Distance at punch out" },
+        "durationMinutes": { "type": "number", "description": "Total working minutes calculated" },
+        "status": { "type": "string", "description": "Status: present, late, half_day, completed" },
+        "isLate": { "type": "boolean", "description": "Whether arrived after scheduled time" },
+        "remarks": { "type": "string", "description": "Optional notes or remarks" }
+      },
+      "required": ["date", "employeeId", "employeeName", "userId", "punchInTime", "status"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Employee leave requests and approvals.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "description": "Employee ID" },
+        "employeeName": { "type": "string", "description": "Employee Name" },
+        "userId": { "type": "string", "description": "User UID" },
+        "startDate": { "type": "string", "description": "Leave start date YYYY-MM-DD" },
+        "endDate": { "type": "string", "description": "Leave end date YYYY-MM-DD" },
+        "leaveType": { "type": "string", "description": "Casual, Sick, Emergency" },
+        "reason": { "type": "string", "description": "Reason for leave" },
+        "status": { "type": "string", "description": "pending, approved, rejected" },
+        "adminRemarks": { "type": "string", "description": "Remarks from admin on review" },
+        "createdAt": { "type": "string", "description": "Request creation timestamp" }
+      },
+      "required": ["employeeId", "userId", "startDate", "endDate", "leaveType", "status"]
+    },
+    "CorrectionRequest": {
+      "title": "CorrectionRequest",
+      "description": "Employee requests to correct missing punch in or punch out.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "description": "Employee ID" },
+        "employeeName": { "type": "string", "description": "Employee Name" },
+        "userId": { "type": "string", "description": "User UID" },
+        "date": { "type": "string", "description": "Date of attendance" },
+        "type": { "type": "string", "description": "missing_punch_in, missing_punch_out, wrong_time" },
+        "requestedTime": { "type": "string", "description": "Proposed time" },
+        "reason": { "type": "string", "description": "Reason for request" },
+        "status": { "type": "string", "description": "pending, approved, rejected" },
+        "createdAt": { "type": "string", "description": "Timestamp" }
+      },
+      "required": ["employeeId", "userId", "date", "type", "reason", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Audit trail of administrative actions such as employee addition, status change, or location update.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "description": "Action performed" },
+        "performedBy": { "type": "string", "description": "Admin email or name" },
+        "target": { "type": "string", "description": "Target entity or employee" },
+        "details": { "type": "string", "description": "Description of change" },
+        "timestamp": { "type": "string", "description": "Action timestamp" }
+      },
+      "required": ["action", "performedBy", "timestamp"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Agency configuration parameters.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "description": "Sri Sakku Agencies" },
+        "proprietor": { "type": "string", "description": "P. Ramachandran" },
+        "address": { "type": "string", "description": "Trichy - 620008, Tamil Nadu" },
+        "contact": { "type": "string", "description": "+91 9843064255" },
+        "email": { "type": "string", "description": "sakthisakku@gmail.com" },
+        "workStartTime": { "type": "string", "description": "09:00" },
+        "workEndTime": { "type": "string", "description": "19:00" },
+        "graceMinutes": { "type": "number", "description": "15" },
+        "updatedAt": { "type": "string", "description": "Last updated" }
+      },
+      "required": ["businessName", "contact"]
+    },
+    "GovernmentHoliday": {
+      "title": "GovernmentHoliday",
+      "description": "Official Tamil Nadu / India gazetted government and festival holidays exempt from attendance calculations.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "Holiday date YYYY-MM-DD" },
+        "name": { "type": "string", "description": "Holiday name (e.g., Gandhi Jayanti, Diwali)" },
+        "description": { "type": "string", "description": "Holiday details" }
+      },
+      "required": ["date", "name"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized administrators who manage employees and view records."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employee biodata, department, designation, and assigned work location."
+    },
+    "/work_locations/{locationId}": {
+      "schema": { "$ref": "#/entities/WorkLocation" },
+      "description": "Configured office and warehouse geofenced coordinates."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily punch in and out logs with GPS accuracy."
+    },
+    "/leave_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Employee leave requests and administrative decisions."
+    },
+    "/correction_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CorrectionRequest" },
+      "description": "Requests to correct missing or inaccurate punches."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Administrative changes and security events."
+    },
+    "/system_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Agency business settings and shift parameters."
+    },
+    "/government_holidays/{holidayId}": {
+      "schema": { "$ref": "#/entities/GovernmentHoliday" },
+      "description": "Official government holidays excluded from absent day calculations and salary deductions."
+    }
+  }
+}
