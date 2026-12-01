@@ -3933,7 +3933,6 @@ export const AdminDashboard: React.FC<{ homeNavTick?: number }> = ({ homeNavTick
                   <label className="block font-semibold text-slate-700 mb-1">Login Email</label>
                   <input
                     type="email"
-                    required
                     value={empForm.email}
                     onChange={(e) => setEmpForm({ ...empForm, email: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300"
