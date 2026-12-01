@@ -35,7 +35,7 @@
         "createdAt": { "type": "string", "description": "Record creation time" },
         "updatedAt": { "type": "string", "description": "Last updated time" }
       },
-      "required": ["employeeCode", "name", "email", "phone", "designation", "status"]
+      "required": ["employeeCode", "name", "phone", "designation", "status"]
     },
     "WorkLocation": {
       "title": "WorkLocation",
